@@ -48,7 +48,17 @@ public class Main {
 
             estudianteService.actualizar(3, estudianteActualizar);
 
-            //qestudianteService.eliminar(2);
+            // qestudianteService.eliminar(2);
+
+            System.out.println(estudianteService.listar());
+            System.out.println("----------------");
+
+            System.out.println(estudianteService.buscarPorNombre("Ruben"));
+
+            System.out.println("----------------");
+
+            System.out.println(estudianteService.buscarPorCedula("1725509085"));
+            // System.out.println(estudianteService.buscarPorCedula("1725509089"));
 
             return 0;
 

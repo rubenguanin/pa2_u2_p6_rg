@@ -14,9 +14,10 @@ import jakarta.persistence.Table;
 @Table(name = "estudiante")
 
 public class Estudiante {
-//SIempre id
+    // SIempre id
     @Id
-    //primer name el mque se le da en el GeneratedValue y segundo name el de la base de datos 
+    // primer name el mque se le da en el GeneratedValue y segundo name el de la
+    // base de datos
     @SequenceGenerator(name = "seq_estudiante_generador", sequenceName = "seq_estudiante", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_estudiante_generador")
 
@@ -31,20 +32,20 @@ public class Estudiante {
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
 
+    @Column(name = "estu_cedula")
+    private String cedula;
+
     public Integer getId() {
         return id;
     }
-    
 
     public String getGenero() {
         return genero;
     }
 
-
     public void setGenero(String genero) {
         this.genero = genero;
     }
-
 
     public void setId(Integer id) {
         this.id = id;
@@ -74,14 +75,21 @@ public class Estudiante {
         this.fechaNacimiento = fechaNacimiento;
     }
 
-
     @Override
-public String toString() {
-    return "Estudiante [id=" + id
-            + ", nombre=" + nombre
-            + ", apellido=" + apellido
-            + ", genero=" + genero
-            + ", fechaNacimiento=" + fechaNacimiento + "]";
-}
+    public String toString() {
+        return "Estudiante [id=" + id
+                + ", nombre=" + nombre
+                + ", apellido=" + apellido
+                + ", genero=" + genero
+                + ", fechaNacimiento=" + fechaNacimiento + "]";
+    }
+
+    public String getCedula() {
+        return cedula;
+    }
+
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
+    }
 
 }

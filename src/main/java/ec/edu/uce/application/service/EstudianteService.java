@@ -1,5 +1,7 @@
 package ec.edu.uce.application.service;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -22,24 +24,39 @@ public class EstudianteService {
 
     }
 
-   public void actualizar(Integer id, Estudiante estudiante){
+    public void actualizar(Integer id, Estudiante estudiante) {
 
-    Estudiante estudiantedb = this.buscar(id);
+        Estudiante estudiantedb = this.buscar(id);
 
-    estudiantedb.setNombre(estudiante.getNombre());
-    estudiantedb.setApellido(estudiante.getApellido());
-    estudiantedb.setGenero(estudiante.getGenero());
-    estudiantedb.setFechaNacimiento(estudiante.getFechaNacimiento());
+        estudiantedb.setNombre(estudiante.getNombre());
+        estudiantedb.setApellido(estudiante.getApellido());
+        estudiantedb.setGenero(estudiante.getGenero());
+        estudiantedb.setFechaNacimiento(estudiante.getFechaNacimiento());
 
-    this.estudianteRepository.actualizar(estudiantedb);
-}
+        this.estudianteRepository.actualizar(estudiantedb);
+    }
 
-    public void eliminar (Integer id){
+    public void eliminar(Integer id) {
         this.estudianteRepository.eliminar(id);
     }
 
-   //public List<Estudiante> listar() {
-     //   return this.estudianteRepository.listar();
-    //}
+    public List<Estudiante> listar() {
+        return this.estudianteRepository.seleccionarTodos();
+
+    }
+
+    public List<Estudiante> buscarPorNombre(String nombre) {
+        return this.estudianteRepository.seleccionarPorNombre(nombre);
+    }
+
+    public Estudiante buscarPorCedula(String cedula) {
+    return this.estudianteRepository.seleccionarPorCedula(cedula);
+}
+
+
+
+    // public List<Estudiante> listar() {
+    // return this.estudianteRepository.listar();
+    // }
 
 }
