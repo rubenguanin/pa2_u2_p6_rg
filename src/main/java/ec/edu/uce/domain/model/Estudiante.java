@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
 public class Estudiante {
 //SIempre id
     @Id
-    //primer name el mque se le da en el GeneratedValue y segundo name el de la base de datos 
+    //primer name el mque se le da en el GeneratedValue y segundo name el de lasrc/main/java/ec/edu/uce/domain/model/Estudiante.java base de datos 
     @SequenceGenerator(name = "seq_estudiante_generador", sequenceName = "seq_estudiante", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_estudiante_generador")
 

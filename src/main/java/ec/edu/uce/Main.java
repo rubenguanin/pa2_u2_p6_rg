@@ -3,7 +3,9 @@ package ec.edu.uce;
 import java.time.LocalDate;
 
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.model.Profesor;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -18,37 +20,36 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
+        private ProfesorService profesorService;
 
         @Override
         public int run(String... args) {
 
             System.out.println("Conexion base de Datos ");
 
-            Estudiante estudiante = new Estudiante();
-            estudiante.setNombre("Ruben");
-            estudiante.setApellido("GUanin");
-            estudiante.setFechaNacimiento(LocalDate.of(2002, 12, 17));
-            estudiante.setGenero("H");
-            estudianteService.guardar(estudiante);
+            Profesor profesor = new Profesor();
+            profesor.setNombre("Ruben");
+            profesor.setApellido("Guanin");
+            profesor.setEmail("ra@gmail.com");
+            profesorService.guardar(profesor);
+           
+            System.out.println(profesorService.buscar(1));
 
-            System.out.println(estudianteService.buscar(1));
+            Profesor profesor1 = profesorService.buscar(1);
 
-            Estudiante estudiante1 = estudianteService.buscar(1);
+            profesor1.setNombre("Ruben");
 
-            estudiante1.setGenero("Masculino");
+            profesorService.actualizar(1, profesor1);
 
-            estudianteService.actualizar(1, estudiante1);
+            System.out.println(profesorService.buscar(1));
 
-            System.out.println(estudianteService.buscar(1));
+            Profesor profesorActualizar = profesorService.buscar(3);
 
-            Estudiante estudianteActualizar = estudianteService.buscar(3);
+            profesorActualizar.setApellido("Lomas");
 
-            estudianteActualizar.setApellido("Lomas");
+            profesorService.actualizar(3, profesorActualizar);
 
-            estudianteService.actualizar(3, estudianteActualizar);
-
-            //qestudianteService.eliminar(2);
+            //profesorService.eliminar(2);
 
             return 0;
 
