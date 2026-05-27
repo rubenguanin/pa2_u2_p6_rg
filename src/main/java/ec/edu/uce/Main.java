@@ -51,8 +51,18 @@ public class Main {
 
             //profesorService.eliminar(2);
 
-            return 0;
 
+
+            System.out.println(profesorService.listar());
+            System.out.println("----------------");
+
+            System.out.println(profesorService.buscarPorNombre("Ruben"));
+
+            System.out.println("----------------");
+
+            System.out.println(profesorService.buscarPorEmail("ra@gmail.com"));
+
+            return 0;
         }
 
     }

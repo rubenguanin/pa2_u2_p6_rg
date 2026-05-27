@@ -1,16 +1,19 @@
 package ec.edu.uce.application.service;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.domain.repository.EstudianteRepository;
 import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+
 @ApplicationScoped
 
 public class ProfesorService {
 
- @Inject
+    @Inject
     private ProfesorRepository profesorRepository;
 
     public void guardar(Profesor profesor) {
@@ -23,25 +26,30 @@ public class ProfesorService {
 
     }
 
-   public void actualizar(Integer id, Profesor profesor){
+    public void actualizar(Integer id, Profesor profesor) {
 
-    Profesor profesordb = this.buscar(id);
+        Profesor profesordb = this.buscar(id);
 
-    profesordb.setNombre(profesor.getNombre());
-    profesordb.setApellido(profesor.getApellido());
-    
-    this.profesorRepository.actualizar(profesordb);
-}
+        profesordb.setNombre(profesor.getNombre());
+        profesordb.setApellido(profesor.getApellido());
 
-    public void eliminar (Integer id){
+        this.profesorRepository.actualizar(profesordb);
+    }
+
+    public void eliminar(Integer id) {
         this.profesorRepository.eliminar(id);
     }
 
-   //public List<Profesor> listar() {
-     //   return this.profesorRepository.listar();
-    //}
+    public List<Profesor> listar() {
+        return this.profesorRepository.seleccionarTodos();
 
+    }
+
+    public List<Profesor> buscarPorNombre(String nombre) {
+        return this.profesorRepository.seleccionarPorNombre(nombre);
+    }
+
+    public Profesor buscarPorEmail(String email) {
+        return this.profesorRepository.seleccionarPorEmail(email);
+    }
 }
-
-
-
