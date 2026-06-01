@@ -71,6 +71,9 @@ public List<Estudiante> buscarPorGenero(String genero){
         return this.estudianteRepository.contar();
      }
 
+      public List<Estudiante> buscarTodosNative(){
+        return this.estudianteRepository.seleccionarTodosNative();
+     }
 
 
     // public List<Estudiante> listar() {

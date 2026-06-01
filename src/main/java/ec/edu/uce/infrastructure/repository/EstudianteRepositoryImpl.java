@@ -106,6 +106,15 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         return miQuery.getSingleResult();
     }
 
+    @Override
+    //para suprimir los warnings, es decir,
+    // como segundo parametro del metodo createNativeQuery
+    @SuppressWarnings("unchecked")
+    public List<Estudiante> seleccionarTodosNative() {
+        Query miQuery = this.em.createNativeQuery("SELECT * FROM estudiante", Estudiante.class);
+        return miQuery.getResultList();
+    }
+
     // JPQL: lenguaje de consultas orinetado a objetos
     // Java Persistence Query Language
 

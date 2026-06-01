@@ -35,27 +35,29 @@ public class Main {
 
             estudianteService.guardar(estudiante);
 
-            //seleccionar por cedula
+            // seleccionar por cedula
             System.out.println("Seleccionar por cedula...");
             Estudiante estudianteporCedula = estudianteService.buscarPorCedula("1525509085");
             System.out.println(estudianteporCedula);
-            //1.2 NamedQuery--------------------------------------------------------------------------------------------------------------
-            //Seleccionar por genero
+            // 1.2
+            // NamedQuery--------------------------------------------------------------------------------------------------------------
+            // Seleccionar por genero
             System.out.println("Seleccionar por genero...");
             List<Estudiante> estudiantesporGenero = estudianteService.buscarPorGenero("H");
             for (Estudiante e : estudiantesporGenero) {
                 System.out.println(e);
             }
 
-            //Seleccionar por genero usando NamedQuery
-            System.out.println("Seleccionar por genero usando NamedQuery...");  
+            // Seleccionar por genero usando NamedQuery
+            System.out.println("Seleccionar por genero usando NamedQuery...");
             List<Estudiante> estudiantesporGeneroTyped = estudianteService.buscarPorGeneroTyped("H");
             for (Estudiante e : estudiantesporGeneroTyped) {
                 System.out.println(e);
             }
-            //Seleccionar por rango de fecha usando NamedQuery
-            System.out.println("Seleccionar por rango de fecha usando NamedQuery...");  
-            List<Estudiante> estudiantesporRangoFecha = estudianteService.buscarPorRangoFecha(LocalDate.of(2002, 12, 17), LocalDate.of(2007, 12, 31));
+            // Seleccionar por rango de fecha usando NamedQuery
+            System.out.println("Seleccionar por rango de fecha usando NamedQuery...");
+            List<Estudiante> estudiantesporRangoFecha = estudianteService
+                    .buscarPorRangoFecha(LocalDate.of(2002, 12, 17), LocalDate.of(2007, 12, 31));
             for (Estudiante e : estudiantesporRangoFecha) {
                 System.out.println(e);
             }
@@ -63,6 +65,14 @@ public class Main {
             System.out.println("Contar el numero de estudiantes usando NamedQuery...");
             Long totalEstudiantes = estudianteService.contar();
             System.out.println("Total de estudiantes: " + totalEstudiantes);
+
+            // Seleccionar todos los estudiantes usando Native Query
+            System.out.println("Seleccionar todos los estudiantes usando Native Query...");
+            List<Estudiante> estudiantesTodosNative = estudianteService.buscarTodosNative();
+            for (Estudiante e : estudiantesTodosNative) {
+                System.out.println(e);
+            }
+
             Quarkus.waitForExit();
             return 0;
 
