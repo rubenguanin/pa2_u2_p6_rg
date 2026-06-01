@@ -9,9 +9,25 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 
 @Entity
 @Table(name = "estudiante")
+
+
+//NamedQuery es una consulta JPQL que se define una sola vez con un nombre 
+// y luego puede reutilizarse en cualquier parte de la aplicación.
+
+
+//Para varios NamedQuery se usa la anotación @NamedQueries, que es un contenedor de varios NamedQuery
+@NamedQueries({
+    @NamedQuery(name = "Estudiante.buscarPorGenero", query = "SELECT e FROM Estudiante e WHERE e.genero = :genero"),
+    @NamedQuery(name = "Estudiante.buscarPorApellido", query = "SELECT e FROM Estudiante e WHERE e.apellido = :apellido"),
+    @NamedQuery(name = "Estudiante.buscarPorRangoFecha", query = "SELECT e FROM Estudiante e WHERE e.fechaNacimiento BETWEEN :fechaInicio AND :fechaFin"),
+    @NamedQuery(name = "Estudiante.contar", query = "SELECT COUNT(e) FROM Estudiante e")
+    
+})
 
 public class Estudiante {
     // SIempre id

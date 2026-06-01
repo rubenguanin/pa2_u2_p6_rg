@@ -1,6 +1,7 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Estudiante;
@@ -30,36 +31,39 @@ public class Main {
             estudiante.setApellido("GUanin");
             estudiante.setFechaNacimiento(LocalDate.of(2002, 12, 17));
             estudiante.setGenero("H");
+            estudiante.setCedula("1525509085");
+
             estudianteService.guardar(estudiante);
 
-            System.out.println(estudianteService.buscar(1));
+            //seleccionar por cedula
+            System.out.println("Seleccionar por cedula...");
+            Estudiante estudianteporCedula = estudianteService.buscarPorCedula("1525509085");
+            System.out.println(estudianteporCedula);
+            //1.2 NamedQuery--------------------------------------------------------------------------------------------------------------
+            //Seleccionar por genero
+            System.out.println("Seleccionar por genero...");
+            List<Estudiante> estudiantesporGenero = estudianteService.buscarPorGenero("H");
+            for (Estudiante e : estudiantesporGenero) {
+                System.out.println(e);
+            }
 
-            Estudiante estudiante1 = estudianteService.buscar(1);
+            //Seleccionar por genero usando NamedQuery
+            System.out.println("Seleccionar por genero usando NamedQuery...");  
+            List<Estudiante> estudiantesporGeneroTyped = estudianteService.buscarPorGeneroTyped("H");
+            for (Estudiante e : estudiantesporGeneroTyped) {
+                System.out.println(e);
+            }
+            //Seleccionar por rango de fecha usando NamedQuery
+            System.out.println("Seleccionar por rango de fecha usando NamedQuery...");  
+            List<Estudiante> estudiantesporRangoFecha = estudianteService.buscarPorRangoFecha(LocalDate.of(2002, 12, 17), LocalDate.of(2007, 12, 31));
+            for (Estudiante e : estudiantesporRangoFecha) {
+                System.out.println(e);
+            }
 
-            estudiante1.setGenero("Masculino");
-
-            estudianteService.actualizar(1, estudiante1);
-
-            System.out.println(estudianteService.buscar(1));
-
-            Estudiante estudianteActualizar = estudianteService.buscar(3);
-
-            estudianteActualizar.setApellido("Lomas");
-
-            estudianteService.actualizar(3, estudianteActualizar);
-
-            // qestudianteService.eliminar(2);
-
-            System.out.println(estudianteService.listar());
-            System.out.println("----------------");
-
-            System.out.println(estudianteService.buscarPorNombre("Ruben"));
-
-            System.out.println("----------------");
-
-            System.out.println(estudianteService.buscarPorCedula("1725509085"));
-            // System.out.println(estudianteService.buscarPorCedula("1725509089"));
-
+            System.out.println("Contar el numero de estudiantes usando NamedQuery...");
+            Long totalEstudiantes = estudianteService.contar();
+            System.out.println("Total de estudiantes: " + totalEstudiantes);
+            Quarkus.waitForExit();
             return 0;
 
         }
