@@ -85,12 +85,41 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     @Override
     public Long contar() {
-       TypedQuery<Long> miQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
+        TypedQuery<Long> miQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
         return miQuery.getSingleResult();
-}
-     
+    }
 
-    
-    
+    @Override
+    public List<Profesor> seleccionarTodosNative() {
+        List<Profesor> profesores = this.em.createNativeQuery("SELECT * FROM profesor", Profesor.class).getResultList();
+        return profesores;
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorApellidoNative(String apellido) {
+        return this.em.createNativeQuery(
+                "SELECT * FROM profesor WHERE prof_apellido = :apellido",
+                Profesor.class)
+                .setParameter("apellido", apellido)
+                .getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorEmailNative(String email) {
+        return this.em.createNativeQuery(
+                "SELECT * FROM profesor WHERE prof_email = :email",
+                Profesor.class)
+                .setParameter("email", email)
+                .getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorNombreNative(String nombre) {
+        return this.em.createNativeQuery(
+                "SELECT * FROM profesor WHERE prof_nombre = :nombre",
+                Profesor.class)
+                .setParameter("nombre", nombre)
+                .getResultList();
+    }
 
 }

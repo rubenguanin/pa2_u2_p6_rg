@@ -53,7 +53,6 @@ public class ProfesorService {
         return this.profesorRepository.seleccionarPorEmail(email);
     }
 
-    
     public List<Profesor> seleccionarPorApellido(String apellido) {
         return this.profesorRepository.seleccionarPorApellido(apellido);
     }
@@ -65,6 +64,23 @@ public class ProfesorService {
 
     public Long contar() {
         return this.profesorRepository.contar();
+
     }
 
+    public List<Profesor> buscarTodosNative() {
+
+        return this.profesorRepository.seleccionarTodosNative();
+    }
+
+    public List<Profesor> buscarPorNombreNative(String nombre) {
+        return this.profesorRepository.seleccionarPorNombreNative(nombre);
+    }
+
+    public List<Profesor> buscarPorApellidoNative(String apellido) {
+        return this.profesorRepository.seleccionarPorApellidoNative(apellido);
+    }
+
+    public List<Profesor> buscarPorEmailNative(String email) {
+        return this.profesorRepository.seleccionarPorEmailNative(email);
+    }
 }

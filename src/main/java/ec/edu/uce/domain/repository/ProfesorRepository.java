@@ -28,4 +28,10 @@ public interface ProfesorRepository {
 
     public Long contar();
 
+
+    //NativeQuery
+    public List<Profesor> seleccionarTodosNative();
+    public List<Profesor> seleccionarPorApellidoNative(String apellido);
+    public List<Profesor> seleccionarPorEmailNative(String email);
+    public List<Profesor> seleccionarPorNombreNative(String nombre);
 }

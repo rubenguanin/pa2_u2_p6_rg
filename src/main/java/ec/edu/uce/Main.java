@@ -47,7 +47,7 @@ public class Main {
 
             System.out.println("Seleccionar por apellido usando NamedQuery");
             List<Profesor> profesoresporApellido = profesorService.seleccionarPorApellido("Guanin");
-            for (Profesor p : profesoresporApellido ) {
+            for (Profesor p : profesoresporApellido) {
                 System.out.println(p);
             }
             System.out.println("Seleccionar por email usando NamedQuery");
@@ -58,8 +58,21 @@ public class Main {
             System.out.println("Contar el numero de profesores usando NamedQuery");
             long numeroProfesores = profesorService.contar();
             System.out.println("Numero de profesores: " + numeroProfesores);
-            Quarkus.waitForExit();
 
+            System.out.println("----------------------------------");
+            System.out.println("Seleccionar todos usando NativeQuery");
+            List<Profesor> profesores = profesorService.buscarTodosNative();
+            for (Profesor p : profesores) {
+                System.out.println(p);
+            }
+
+            System.out.println("Seleccionar por email usando NativeQuery");
+            List<Profesor> profesoresEmail = profesorService.buscarPorEmailNative("ra@gmail.com");
+            for (Profesor p : profesoresEmail) {
+                System.out.println(p);
+            }
+
+            Quarkus.waitForExit();
             return 0;
         }
 
