@@ -69,4 +69,28 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     }
 
+    @Override
+    public List<Profesor> seleccionarPorApellido(String apellido) {
+        TypedQuery<Profesor> miQuery = this.em.createNamedQuery("Profesor.seleccionarPorApellido", Profesor.class);
+        miQuery.setParameter("apellido", apellido);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public List<Profesor> seleccionarPorEmailTyped(String email) {
+        TypedQuery<Profesor> miQuery = this.em.createNamedQuery("Profesor.seleccionarPorEmail", Profesor.class);
+        miQuery.setParameter("email", email);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public Long contar() {
+       TypedQuery<Long> miQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
+        return miQuery.getSingleResult();
+}
+     
+
+    
+    
+
 }

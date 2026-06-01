@@ -5,12 +5,22 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
-
 @Entity
 @Table(name = "profesor")
+
+@NamedQueries({
+        @NamedQuery(name = "Profesor.seleccionarPorNombre", query = "SELECT p FROM Profesor p WHERE p.nombre = :nombre"),
+        @NamedQuery(name = "Profesor.seleccionarPorApellido", query = "SELECT p FROM Profesor p WHERE p.apellido = :apellido"),
+        @NamedQuery(name = "Profesor.seleccionarPorEmail", query = "SELECT p FROM Profesor p WHERE p.email = :email"),
+        @NamedQuery(name = "Profesor.contar", query = "SELECT COUNT(p) FROM Profesor p")
+
+})
+
 public class Profesor {
     @Id
     @SequenceGenerator(name = "seq_profesor_generador", sequenceName = "seq_profesor", allocationSize = 1)
@@ -27,7 +37,7 @@ public class Profesor {
     @Column(name = "prof_email")
     private String email;
 
- public Integer getId() {
+    public Integer getId() {
         return id;
     }
 
@@ -68,7 +78,6 @@ public class Profesor {
                 ", email='" + email + '\'' +
                 '}';
 
-}
-
+    }
 
 }

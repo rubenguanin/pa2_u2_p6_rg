@@ -1,6 +1,7 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
@@ -32,26 +33,8 @@ public class Main {
             profesor.setApellido("Guanin");
             profesor.setEmail("ra@gmail.com");
             profesorService.guardar(profesor);
-           
-            System.out.println(profesorService.buscar(1));
 
-            Profesor profesor1 = profesorService.buscar(1);
-
-            profesor1.setNombre("Ruben");
-
-            profesorService.actualizar(1, profesor1);
-
-            System.out.println(profesorService.buscar(1));
-
-            Profesor profesorActualizar = profesorService.buscar(3);
-
-            profesorActualizar.setApellido("Lomas");
-
-            profesorService.actualizar(3, profesorActualizar);
-
-            //profesorService.eliminar(2);
-
-
+            // profesorService.eliminar(2);
 
             System.out.println(profesorService.listar());
             System.out.println("----------------");
@@ -61,6 +44,21 @@ public class Main {
             System.out.println("----------------");
 
             System.out.println(profesorService.buscarPorEmail("ra@gmail.com"));
+
+            System.out.println("Seleccionar por apellido usando NamedQuery");
+            List<Profesor> profesoresporApellido = profesorService.seleccionarPorApellido("Guanin");
+            for (Profesor p : profesoresporApellido ) {
+                System.out.println(p);
+            }
+            System.out.println("Seleccionar por email usando NamedQuery");
+            List<Profesor> profesoresporEmail = profesorService.seleccionarPorEmailTyped("ra@gmail.com");
+            for (Profesor p : profesoresporEmail) {
+                System.out.println(p);
+            }
+            System.out.println("Contar el numero de profesores usando NamedQuery");
+            long numeroProfesores = profesorService.contar();
+            System.out.println("Numero de profesores: " + numeroProfesores);
+            Quarkus.waitForExit();
 
             return 0;
         }

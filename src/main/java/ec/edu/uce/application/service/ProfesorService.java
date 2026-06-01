@@ -52,4 +52,19 @@ public class ProfesorService {
     public Profesor buscarPorEmail(String email) {
         return this.profesorRepository.seleccionarPorEmail(email);
     }
+
+    
+    public List<Profesor> seleccionarPorApellido(String apellido) {
+        return this.profesorRepository.seleccionarPorApellido(apellido);
+    }
+
+    public List<Profesor> seleccionarPorEmailTyped(String email) {
+
+        return this.profesorRepository.seleccionarPorEmailTyped(email);
+    }
+
+    public Long contar() {
+        return this.profesorRepository.contar();
+    }
+
 }

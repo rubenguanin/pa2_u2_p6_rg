@@ -1,5 +1,6 @@
 package ec.edu.uce.domain.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -20,5 +21,11 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorNombre(String nombre);
 
     public Profesor seleccionarPorEmail(String email);
+
+    // 1.2 NamedQuery
+    public List<Profesor> seleccionarPorApellido(String apellido);
+    public List<Profesor> seleccionarPorEmailTyped(String email);
+
+    public Long contar();
 
 }
