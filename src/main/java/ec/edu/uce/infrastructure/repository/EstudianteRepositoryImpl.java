@@ -1,6 +1,7 @@
 package ec.edu.uce.infrastructure.repository;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.domain.model.Estudiante;
@@ -10,6 +11,10 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.transaction.Transactional;
 
 @ApplicationScoped
@@ -64,10 +69,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
                 Estudiante.class);
         miQuery.setParameter("cedula", cedula);
 
-        // return miQuery.getSingleResult();
-        // return miQuery.getResultList().get(0);
-
-        return miQuery.getResultList().getFirst();
+        return miQuery.getResultList().stream().findFirst().orElse(null);
 
     }
 
@@ -107,7 +109,7 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
     }
 
     @Override
-    //para suprimir los warnings, es decir,
+    // para suprimir los warnings, es decir,
     // como segundo parametro del metodo createNativeQuery
     @SuppressWarnings("unchecked")
     public List<Estudiante> seleccionarTodosNative() {
@@ -115,7 +117,62 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         return miQuery.getResultList();
     }
 
+    @Override
+    public List<Estudiante> seleccionarTodosCriteria() {
+        // crear unas instancia que va a ser la encargada de esta construccion
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        // definir tipo de objeto que va aretornar mi consulta
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+
+        // Se define la entidad del FROM
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+
+        // Defino con que tipo de SQL voy a trabajar: Select
+        myQuery.select(root); // Hasta aqui terminamos de contruir mi Querry
+
+        // myQuery transformamos a un querry ejecutable
+        TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+        return query.getResultList();
+
+    }
+
     // JPQL: lenguaje de consultas orinetado a objetos
     // Java Persistence Query Language
+
+    @Override
+    public List<Estudiante> seleccionarPorNombreCriteria(String nombre) {
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+
+        Predicate p1 = cb.equal(root.get("nombre"), nombre);
+        myQuery.select(root).where(p1);
+        TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+        return query.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarDinamicoCriteria(String nombre, String apellido) {
+        CriteriaBuilder cb = this.em.getCriteriaBuilder();
+        CriteriaQuery<Estudiante> myQuery = cb.createQuery(Estudiante.class);
+        Root<Estudiante> root = myQuery.from(Estudiante.class);
+
+        List<Predicate> condiciones = new ArrayList<>();
+
+        if (nombre != null) {
+            Predicate p1 = cb.equal(root.get("nombre"), nombre);
+            condiciones.add(p1);
+        }
+
+        if (apellido != null) {
+            Predicate p2 = cb.equal(root.get("apellido"), nombre);
+            condiciones.add(p2);
+        }
+
+        myQuery.select(root).where(condiciones);
+        TypedQuery<Estudiante> query = this.em.createQuery(myQuery);
+        return query.getResultList();
+
+    }
 
 }

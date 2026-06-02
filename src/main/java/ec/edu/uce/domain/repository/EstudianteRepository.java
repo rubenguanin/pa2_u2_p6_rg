@@ -31,13 +31,25 @@ public interface EstudianteRepository {
      //Native QUERY
     public List<Estudiante> seleccionarTodosNative();
 
+    //CriteriaApiQuerry
+    public List<Estudiante> seleccionarTodosCriteria();
+    public List<Estudiante> seleccionarPorNombreCriteria(String nombre);
+    public List<Estudiante> seleccionarDinamicoCriteria(String nombre,String apellido);
+
+
 }
 /// Tres tipos de JPA
-// querrys
-// natuquerrys
-// criteriaNatyquerrys
+// 1.-Querrys
+// 2.-nativeQuerrys
+// 3.-criteriaApiQuerrys
 // JPQL lenguaje de consultas basado en obejtos
 
 // 1.-Querry
 // 1.1 TypedQuerry: conozco cual es el tipo de objeto a trabajar 0
 // 1.2 Named Querry: consulya prederfinida y que se pude reutilizar
+
+
+// 2.-NativeQuerrys, no tiene subtipos 
+
+//3.-criteriaApiQuerrys: construye de forma provisto de criteria Api Querry
+

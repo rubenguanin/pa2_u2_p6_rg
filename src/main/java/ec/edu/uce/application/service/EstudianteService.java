@@ -50,31 +50,45 @@ public class EstudianteService {
         return this.estudianteRepository.seleccionarPorNombre(nombre);
     }
 
+     
+
     public Estudiante buscarPorCedula(String cedula) {
-    return this.estudianteRepository.seleccionarPorCedula(cedula);
-}
+        return this.estudianteRepository.seleccionarPorCedula(cedula);
+    }
 
-
-
-public List<Estudiante> buscarPorGenero(String genero){
+    public List<Estudiante> buscarPorGenero(String genero) {
         return this.estudianteRepository.seleccionarPorGenero(genero);
     }
 
-     public List<Estudiante> buscarPorGeneroTyped(String genero){
+    public List<Estudiante> buscarPorGeneroTyped(String genero) {
         return this.estudianteRepository.seleccionarPorGeneroTyped(genero);
-     }
-     public List<Estudiante>buscarPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFin){
+    }
+
+    public List<Estudiante> buscarPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFin) {
         return this.estudianteRepository.seleccionarPorRangoFecha(fechaInicio, fechaFin);
-     }
+    }
 
-     public Long contar(){
+    public Long contar() {
         return this.estudianteRepository.contar();
-     }
+    }
 
-      public List<Estudiante> buscarTodosNative(){
+    public List<Estudiante> buscarTodosNative() {
         return this.estudianteRepository.seleccionarTodosNative();
-     }
+    }
 
+    public List<Estudiante> seleccionarTodosCriteria() {
+        return this.estudianteRepository.seleccionarTodosCriteria();
+    }
+
+    public List<Estudiante> buscarPorNombreCriteria(String nombre) {
+    return this.estudianteRepository.seleccionarPorNombreCriteria(nombre);
+}
+
+public List<Estudiante> buscarDinamicoCriteria (String nombre, String apellido) {
+    return this.estudianteRepository.seleccionarDinamicoCriteria(nombre, apellido);
+}
+
+    
 
     // public List<Estudiante> listar() {
     // return this.estudianteRepository.listar();

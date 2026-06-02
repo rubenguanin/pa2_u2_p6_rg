@@ -73,6 +73,54 @@ public class Main {
                 System.out.println(e);
             }
 
+            System.out.println("Seleccionar todos usando CriteriaQuery...");
+
+            List<Estudiante> estudiantesCriteria = estudianteService.seleccionarTodosCriteria();
+
+            for (Estudiante e : estudiantesCriteria) {
+                System.out.println(e);
+            }
+
+            System.out.println("Seleccionar por nombre usando CriteriaQuery...");
+
+            List<Estudiante> estudiantesPorNombre = estudianteService.buscarPorNombreCriteria("Ruben");
+
+            for (Estudiante e : estudiantesPorNombre) {
+                System.out.println(e);
+            }
+
+            System.out.println("Busqueda dinamica: nombre y apellido");
+
+            List<Estudiante> estudiantes = estudianteService.buscarDinamicoCriteria("Ruben", "Guanin");
+
+            for (Estudiante e : estudiantes) {
+                System.out.println(e);
+            }
+
+            System.out.println("Busqueda dinamica: solo nombre");
+
+            List<Estudiante> estudiantes1 = estudianteService.buscarDinamicoCriteria("Ruben", null);
+
+            for (Estudiante e : estudiantes1) {
+                System.out.println(e);
+            }
+
+            System.out.println("Busqueda dinamica: solo apellido");
+
+            List<Estudiante> estudiantes2 = estudianteService.buscarDinamicoCriteria(null, "GUanin");
+
+            for (Estudiante e : estudiantes2) {
+                System.out.println(e);
+            }
+
+            System.out.println("Busqueda dinamica: null");
+
+            List<Estudiante> estudiantes3 = estudianteService.buscarDinamicoCriteria(null, null);
+
+            for (Estudiante e : estudiantes3) {
+                System.out.println(e);
+            }
+
             Quarkus.waitForExit();
             return 0;
 
