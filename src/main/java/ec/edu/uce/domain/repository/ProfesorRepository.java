@@ -34,4 +34,12 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorApellidoNative(String apellido);
     public List<Profesor> seleccionarPorEmailNative(String email);
     public List<Profesor> seleccionarPorNombreNative(String nombre);
+
+    //CriteriaApiQuerry
+    public List<Profesor> seleccionarTodosCriteria();
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre);
+    public List<Profesor> seleccionarDinamicoCriteria(String nombre,String apellido);
+
+
+
 }

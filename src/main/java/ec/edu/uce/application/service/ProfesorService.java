@@ -83,4 +83,16 @@ public class ProfesorService {
     public List<Profesor> buscarPorEmailNative(String email) {
         return this.profesorRepository.seleccionarPorEmailNative(email);
     }
+
+    public List<Profesor> seleccionarTodosCriteria() {
+        return this.profesorRepository.seleccionarTodosCriteria();
+    }
+
+    public List<Profesor> buscarPorNombreCriteria(String nombre) {
+        return this.profesorRepository.seleccionarPorNombreCriteria(nombre);
+    }
+
+    public List<Profesor> buscarDinamicoCriteria(String nombre, String apellido) {
+        return this.profesorRepository.seleccionarDinamicoCriteria(nombre, apellido);
+    }
 }
