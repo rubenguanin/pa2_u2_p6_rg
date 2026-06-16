@@ -2,6 +2,7 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,19 +22,23 @@ public class Empleado {
 
     @Column(name = "empl_id")
     private Integer id;
-    @Column(name = "empl_salario")
 
+    @Column(name = "empl_salario")
     private Double salario;
+
     @Column(name = "empl_fecha_ingreso")
     private LocalDateTime fechaIngreso;
+
+    //CascadeType.ALL sirve para en una sola hacienmdo set cree empleado y ciudadado 
+    //ALL cascada se aplica siempre 
+    //MERGE solo se haga para actualizacoines 
+    @OneToOne(cascade=CascadeType.ALL) 
+    @JoinColumn(name = "empl_ciudadano")
+    private Ciudadano ciudadano;
 
     public Empleado() {
 
     }
-
-    @OneToOne
-    @JoinColumn(name = "empl_ciudadano")
-    private Ciudadano ciudadano;
 
     public Integer getId() {
         return id;

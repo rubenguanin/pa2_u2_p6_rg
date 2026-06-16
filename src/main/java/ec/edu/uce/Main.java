@@ -2,8 +2,9 @@ package ec.edu.uce;
 
 import java.time.LocalDateTime;
 
-import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.EmpleadoService;
 import ec.edu.uce.domain.model.Ciudadano;
+import ec.edu.uce.domain.model.Empleado;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -18,7 +19,7 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private CiudadanoService ciudadanoService;
+        private EmpleadoService empleadoService;
 
         @Override
         public int run(String... args) {
@@ -26,11 +27,17 @@ public class Main {
             System.out.println("Conexion base de Datos ");
 
             Ciudadano ciudadano = new Ciudadano();
+            ciudadano.setNombre("ALE");
+            ciudadano.setFechaNacimiento(LocalDateTime.of(2002, 5, 10, 0, 0));
 
-            ciudadano.setNombre("Alejandro");
-            ciudadano.setFechaNacimiento(LocalDateTime.of(2000, 5, 10, 0, 0));
+            // Shift+ALt+A
 
-            ciudadanoService.guardar(ciudadano);
+            Empleado empleado = new Empleado();
+            empleado.setSalario(null);
+            empleado.setFechaIngreso(LocalDateTime.of(2026, 5, 10, 0, 0));
+            empleado.setCiudadano(ciudadano);
+
+            empleadoService.insertar(empleado);
 
             Quarkus.waitForExit();
             return 0;
@@ -38,6 +45,6 @@ public class Main {
         }
 
     }
-    // .\mvnw.cmd quarkus:dev
+    // .\mvnw.cmd quarkus:devciudadano
 
 }
