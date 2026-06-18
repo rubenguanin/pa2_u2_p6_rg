@@ -4,6 +4,6 @@ import ec.edu.uce.domain.model.Ciudadano;
 
 public interface CiudadanoRepository {
 
-    public void insertar (Ciudadano ciudadano); 
+    public void crear (Ciudadano ciudadano); 
 
 }

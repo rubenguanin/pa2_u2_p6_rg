@@ -11,8 +11,8 @@ public class CiudadanoService {
     @Inject
     private CiudadanoRepository ciudadanoRepository;
 
-    public void guardar(Ciudadano ciudadano) {
-        this.ciudadanoRepository.insertar(ciudadano);
+    public void insertar (Ciudadano ciudadano) {
+        this.ciudadanoRepository.crear(ciudadano);
 
     }
 

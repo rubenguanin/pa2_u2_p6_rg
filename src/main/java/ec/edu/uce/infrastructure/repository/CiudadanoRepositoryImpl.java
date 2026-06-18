@@ -18,7 +18,7 @@ public class CiudadanoRepositoryImpl implements  CiudadanoRepository{
 
 
     @Override
-    public void insertar(Ciudadano ciudadano) {
+    public void crear(Ciudadano ciudadano) {
         this.emp.persist(ciudadano);
     }
 

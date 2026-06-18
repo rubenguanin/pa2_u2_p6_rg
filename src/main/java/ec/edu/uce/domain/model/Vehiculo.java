@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -22,6 +23,9 @@ public class Vehiculo {
     private String marca;
     @Column(name = "vehi_modelo")
     private String modelo;
+
+    @ManyToOne
+     private Ciudadano propietario;
 
     public Vehiculo() {
 
@@ -50,5 +54,15 @@ public class Vehiculo {
     public void setModelo(String modelo) {
         this.modelo = modelo;
     }
+
+    public Ciudadano getPropietario() {
+        return propietario;
+    }
+
+    public void setPropietario(Ciudadano propietario) {
+        this.propietario = propietario;
+    }
+
+    
 
 }

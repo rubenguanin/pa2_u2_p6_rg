@@ -1,12 +1,15 @@
 package ec.edu.uce.domain.model;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -26,6 +29,9 @@ public class Ciudadano {
 
     @Column(name = "ciud_fecha_nacimimiento")
     private LocalDateTime fechaNacimiento;
+
+    @OneToMany(mappedBy = "propietario", cascade = CascadeType.ALL)
+    private List<Vehiculo> vehiculos;
 
     public Ciudadano() {
 
@@ -53,6 +59,14 @@ public class Ciudadano {
 
     public void setFechaNacimiento(LocalDateTime fechaNacimiento) {
         this.fechaNacimiento = fechaNacimiento;
+    }
+
+    public List<Vehiculo> getVehiculos() {
+        return vehiculos;
+    }
+
+    public void setVehiculos(List<Vehiculo> vehiculos) {
+        this.vehiculos = vehiculos;
     }
 
 }
