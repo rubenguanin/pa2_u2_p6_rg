@@ -7,10 +7,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.Table;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.SequenceGenerator;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "estudiante")
@@ -47,9 +47,10 @@ public class Estudiante {
     private String genero;
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
-
     @Column(name = "estu_cedula")
     private String cedula;
+
+    
 
     public Integer getId() {
         return id;
