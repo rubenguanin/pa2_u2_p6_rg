@@ -1,12 +1,11 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.application.service.ClienteService;
-import ec.edu.uce.domain.model.Cliente;
-import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.application.service.AlumnoService;
+import ec.edu.uce.application.service.MateriaService;
+import ec.edu.uce.domain.model.Alumno;
+import ec.edu.uce.domain.model.Materia;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -21,37 +20,71 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ClienteService clienteService;
+        private MateriaService materiaService;
+
+        @Inject
+        private AlumnoService alumnoService;
 
         @Override
         public int run(String... args) {
 
             System.out.println("Conexion base de Datos ");
 
-            Cliente c = new Cliente();
-            c.setNombre("Rrrr");
-            c.setCedula("122222");
+            /*
+             * // Alumno
+             * Alumno a1 = new Alumno();
+             * a1.setNombre("Ruben");
+             * Materia m1 = new Materia();
+             * m1.setNombre("P.avanzada");
+             * m1.setNumeroCreditos(4);
+             * 
+             * Materia m2 = new Materia();
+             * m2.setNombre("P.web");
+             * m2.setNumeroCreditos(6);
+             * 
+             * List<Materia> listaMaterias = List.of(m1, m2);
+             * a1.setMaterias(listaMaterias);
+             * 
+             * this.alumnoService.crear(a1);
+             */
 
-            Pedido p1 = new Pedido();
+            Materia m3 = new Materia();
+            m3.setNombre("P.distribuida");
+            m3.setNumeroCreditos(8);
 
-            p1.setTotal(Double.valueOf(10));
-            p1.setCliente(c);
-            p1.setFecha(LocalDate.of(2026, 10, 10));
+            Alumno a2 = new Alumno();
+            a2.setNombre("David");
+            a2.setMaterias(List.of(m3));
 
-            Pedido p2 = new Pedido();
+            Alumno a3 = new Alumno();
+            a3.setNombre("Carlos");
+            a3.setMaterias(List.of(m3));
 
-            p2.setTotal(Double.valueOf(20));
-            p2.setCliente(c);
-            p2.setFecha(LocalDate.of(2026, 11, 11));
+            m3.setAlumnos(List.of(a2, a3));
 
-            List<Pedido> pedidos = new ArrayList<>();
-            pedidos.add(p1);
-            pedidos.add(p2);
-            c.setPedidos(pedidos);
+            this.materiaService.crear(m3);
 
-            clienteService.insertar(c);
+            // System.out.println(this.materiaService.buscarPorId(1));
 
-            Quarkus.waitForExit();
+            Materia materia = this.materiaService.buscarPorId(1);
+
+            System.out.println(materia);
+
+            for (Alumno alumno : materia.getAlumnos()) {
+                System.out.println("Alumno: " + alumno.getNombre());
+            }
+
+            Alumno alumno = this.alumnoService.buscarPorId(2);
+
+            System.out.println(alumno);
+
+            for (Materia materiaAlumno : alumno.getMaterias()) {
+                System.out.println("Materia: " + materiaAlumno.getNombre());
+            }
+
+
+             
+
             return 0;
 
         }
