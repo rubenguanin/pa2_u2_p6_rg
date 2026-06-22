@@ -1,12 +1,17 @@
 package ec.edu.uce;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import ec.edu.uce.application.service.AutorService;
 import ec.edu.uce.application.service.CiudadanoService;
+import ec.edu.uce.application.service.LibroService;
 import ec.edu.uce.application.service.VehiculoService;
+import ec.edu.uce.domain.model.Autor;
 import ec.edu.uce.domain.model.Ciudadano;
+import ec.edu.uce.domain.model.Libro;
 import ec.edu.uce.domain.model.Vehiculo;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -22,32 +27,38 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private CiudadanoService ciudadanoService;
+        private AutorService autorService;
+        @Inject
+        private LibroService libroService;
+        
 
         @Override
         public int run(String... args) {
 
             System.out.println("Conexion base de Datos ");
 
-            Ciudadano ciudadano = new Ciudadano();
-            ciudadano.setNombre("Ruben");
-            ciudadano.setFechaNacimiento(LocalDateTime.of(2002, 10, 10, 0, 0));
 
-            Vehiculo v1 = new Vehiculo();
-            v1.setMarca("Toyota");
-            v1.setModelo("Yaris");
+            Autor autor = new Autor();
+            autor.setNombre("YO");
+            autor.setFechaNacimiento(LocalDateTime.of(2000, 1, 1, 0, 0));
 
-            Vehiculo v2 = new Vehiculo();
-            v2.setMarca("Chevrolet");
-            v2.setModelo("Camaro");
-            List<Vehiculo> vehiculo = new ArrayList<>();
 
-            vehiculo.add(v1);
-            vehiculo.add(v2);
-            ciudadano.setVehiculos(vehiculo);
-            ciudadanoService.insertar(ciudadano);
+            Libro libro1 = new Libro();
+            libro1.setTitulo("El principito");
+            libro1.setFechaPublicacion(LocalDate.of(2026, 1, 1));
+            Libro libro2 = new Libro();
+            libro2.setTitulo("Odisea");
+            libro2.setFechaPublicacion(LocalDate.of(2024, 3, 11));
+            List<Libro> libros = List.of(libro1, libro2);
+            autor.setLibros(libros);
+            autorService.crear(autor);
 
-            Quarkus.waitForExit();
+            Autor busAutor = autorService.buscar(1);
+
+            System.out.println("Autor creado: " + busAutor.getNombre());
+
+            System.out.println("Autor encontrado: " + busAutor.getNombre());
+
             return 0;
 
         }
