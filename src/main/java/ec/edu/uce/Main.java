@@ -1,11 +1,9 @@
 package ec.edu.uce;
 
-import java.util.List;
+import java.math.BigDecimal;
 
-import ec.edu.uce.application.service.AlumnoService;
-import ec.edu.uce.application.service.MateriaService;
-import ec.edu.uce.domain.model.Alumno;
-import ec.edu.uce.domain.model.Materia;
+import ec.edu.uce.application.service.CuentaService;
+import ec.edu.uce.application.service.TransferenciaService;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,70 +18,30 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private MateriaService materiaService;
+        private CuentaService cuentaService;
 
         @Inject
-        private AlumnoService alumnoService;
+        private TransferenciaService transferenciaService;
 
         @Override
         public int run(String... args) {
 
             System.out.println("Conexion base de Datos ");
 
-            /*
-             * // Alumno
-             * Alumno a1 = new Alumno();
-             * a1.setNombre("Ruben");
-             * Materia m1 = new Materia();
-             * m1.setNombre("P.avanzada");
-             * m1.setNumeroCreditos(4);
-             * 
-             * Materia m2 = new Materia();
-             * m2.setNombre("P.web");
-             * m2.setNumeroCreditos(6);
-             * 
-             * List<Materia> listaMaterias = List.of(m1, m2);
-             * a1.setMaterias(listaMaterias);
-             * 
-             * this.alumnoService.crear(a1);
-             */
+            /* Cuenta c1 = new Cuenta();
+            c1.setNumeroCuenta("001");
+            c1.setSaldo(new BigDecimal("1000"));
 
-            Materia m3 = new Materia();
-            m3.setNombre("P.distribuida");
-            m3.setNumeroCreditos(8);
+            Cuenta c2 = new Cuenta();
+            c2.setNumeroCuenta("002");
+            c2.setSaldo(new BigDecimal("500"));
 
-            Alumno a2 = new Alumno();
-            a2.setNombre("David");
-            a2.setMaterias(List.of(m3));
+            cuentaService.crear(c1);
+            cuentaService.crear(c2); */
 
-            Alumno a3 = new Alumno();
-            a3.setNombre("Carlos");
-            a3.setMaterias(List.of(m3));
+            transferenciaService.transferir(1, 2, new BigDecimal("200"));
 
-            m3.setAlumnos(List.of(a2, a3));
-
-            this.materiaService.crear(m3);
-
-            // System.out.println(this.materiaService.buscarPorId(1));
-
-            Materia materia = this.materiaService.buscarPorId(1);
-
-            System.out.println(materia);
-
-            for (Alumno alumno : materia.getAlumnos()) {
-                System.out.println("Alumno: " + alumno.getNombre());
-            }
-
-            Alumno alumno = this.alumnoService.buscarPorId(2);
-
-            System.out.println(alumno);
-
-            for (Materia materiaAlumno : alumno.getMaterias()) {
-                System.out.println("Materia: " + materiaAlumno.getNombre());
-            }
-
-
-             
+            transferenciaService.transferir(2,1, new BigDecimal("10"));
 
             return 0;
 

@@ -17,7 +17,7 @@ import jakarta.persistence.Table;
 public class Pedido {
 
     @Id
-    @SequenceGenerator(name = "seq_pedido_generator", sequenceName = "se1-pedido", allocationSize = 1)
+    @SequenceGenerator(name = "seq_pedido_generator", sequenceName = "seq_pedido", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_pedido_generator")
     @Column(name = "pedi_id")
     private Integer id;
