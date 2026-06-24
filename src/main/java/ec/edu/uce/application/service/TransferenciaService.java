@@ -27,6 +27,14 @@ public class TransferenciaService {
         Cuenta origen = cuentaRepository.buscar(idOrigen);
         Cuenta destino = cuentaRepository.buscar(idDestino);
 
+        if (origen == null) {
+            throw new RuntimeException("La cuenta de origen no existe");
+        }
+
+        if (destino == null) {
+            throw new RuntimeException("La cuenta de destino no existe");
+        }
+
         if (monto.compareTo(BigDecimal.ZERO) <= 0) {
             throw new RuntimeException("El monto debe ser mayor que cero");
         }
